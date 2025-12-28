@@ -1,0 +1,89 @@
+---
+/**
+ * Product Card Component
+ * Display a single product from WooCommerce
+ */
+
+import type { Product } from '@/types';
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+
+const mainImage = product.images[0] || { src: '/placeholder.jpg', alt: product.name };
+const inStock = product.inStock;
+---
+
+<article class="bg-white border-2 border-pambele-black hover:shadow-lg transition-shadow group">
+  <!-- Product Image -->
+  <a href={`/tienda/${product.slug}`} class="block overflow-hidden">
+    <img
+      src={mainImage.src}
+      alt={mainImage.alt}
+      class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+      loading="lazy"
+    />
+  </a>
+
+  <!-- Product Info -->
+  <div class="p-4">
+    <!-- Product Name -->
+    <h3 class="text-xl font-heading mb-2">
+      <a href={`/tienda/${product.slug}`} class="hover:text-pambele-gold">
+        {product.name}
+      </a>
+    </h3>
+
+    <!-- Product Categories -->
+    {
+      product.categories.length > 0 && (
+        <p class="text-sm text-gray-500 mb-3">
+          {product.categories.join(', ')}
+        </p>
+      )
+    }
+
+    <!-- Price -->
+    <div class="flex items-center justify-between mb-4">
+      <div>
+        {product.onSale && product.salePrice ? (
+          <div>
+            <span class="text-lg font-bold text-pambele-red">
+              ${product.salePrice}
+            </span>
+            <span class="text-sm text-gray-500 line-through ml-2">
+              ${product.regularPrice}
+            </span>
+          </div>
+        ) : (
+          <span class="text-lg font-bold text-pambele-black">
+            ${product.price}
+          </span>
+        )}
+      </div>
+
+      {
+        !inStock && (
+          <span class="text-xs font-bold text-pambele-red uppercase">
+            Agotado
+          </span>
+        )
+      }
+    </div>
+
+    <!-- CTA Button -->
+    <a
+      href={`/tienda/${product.slug}`}
+      class:list={[
+        'block w-full text-center font-heading tracking-wide px-6 py-3 transition-colors',
+        inStock
+          ? 'bg-pambele-black hover:bg-pambele-gold text-white'
+          : 'bg-gray-300 text-gray-500 cursor-not-allowed',
+      ]}
+    >
+      {inStock ? 'Ver Producto' : 'No Disponible'}
+    </a>
+  </div>
+</article>

@@ -1,0 +1,45 @@
+---
+/**
+ * Toque List Component
+ * Grid of toque cards
+ */
+
+import ToqueCard from './ToqueCard.astro';
+import type { Toque } from '@/types';
+
+interface Props {
+  toques: Toque[];
+  emptyMessage?: string;
+}
+
+const {
+  toques,
+  emptyMessage = 'No hay toques programados por el momento.',
+} = Astro.props;
+---
+
+{
+  toques.length === 0 ? (
+    <div class="text-center py-12">
+      <p class="text-lg text-gray-600 mb-4">{emptyMessage}</p>
+      <p class="text-sm text-gray-500">
+        Síguenos en{' '}
+        <a
+          href="https://www.instagram.com/lapambele"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-pambele-gold hover:underline"
+        >
+          Instagram
+        </a>{' '}
+        para enterarte primero.
+      </p>
+    </div>
+  ) : (
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {toques.map((toque) => (
+        <ToqueCard toque={toque} />
+      ))}
+    </div>
+  )
+}

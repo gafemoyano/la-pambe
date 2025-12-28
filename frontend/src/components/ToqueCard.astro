@@ -1,0 +1,86 @@
+---
+/**
+ * Toque Card Component
+ * Display a single toque/gig
+ */
+
+import AgotadoBadge from './AgotadoBadge.astro';
+import { formatDate } from '@/lib/api';
+import type { Toque } from '@/types';
+
+interface Props {
+  toque: Toque;
+}
+
+const { toque } = Astro.props;
+
+// Format date nicely
+const formattedDate = formatDate(toque.fecha, toque.hora);
+
+// Check if toque is in the past
+const isPast = new Date(toque.fecha) < new Date();
+---
+
+<article
+  class:list={[
+    'bg-white border-2 border-pambele-black p-6 hover:shadow-lg transition-shadow',
+    isPast && 'opacity-70',
+  ]}
+>
+  <!-- Date -->
+  <div class="mb-4">
+    <time
+      datetime={toque.fecha}
+      class="block text-3xl font-heading text-pambele-gold"
+    >
+      {formattedDate}
+    </time>
+    {isPast && <span class="text-sm text-gray-500 italic">(pasado)</span>}
+  </div>
+
+  <!-- Title -->
+  <h3 class="text-2xl font-heading mb-2">{toque.title}</h3>
+
+  <!-- Location -->
+  <div class="mb-4 space-y-1">
+    <p class="font-medium text-pambele-black">
+      {toque.lugar}
+    </p>
+    <p class="text-sm text-gray-600">{toque.ciudad}</p>
+  </div>
+
+  <!-- Guest Artists -->
+  {
+    toque.con && (
+      <p class="text-sm text-gray-700 mb-4">
+        <span class="font-medium">Con:</span> {toque.con}
+      </p>
+    )
+  }
+
+  <!-- Price & Status -->
+  <div class="flex items-center justify-between mb-4">
+    {
+      toque.precio && (
+        <span class="text-sm font-medium text-pambele-gray">
+          {toque.precio}
+        </span>
+      )
+    }
+    {toque.agotado && <AgotadoBadge />}
+  </div>
+
+  <!-- CTA Button -->
+  {
+    toque.boletasUrl && !toque.agotado && !isPast && (
+      <a
+        href={toque.boletasUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="block w-full bg-pambele-red hover:bg-pambele-gold text-white text-center font-heading tracking-wide px-6 py-3 transition-colors"
+      >
+        Comprar Boletas
+      </a>
+    )
+  }
+</article>

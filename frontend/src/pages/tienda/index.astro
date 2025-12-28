@@ -1,0 +1,84 @@
+---
+/**
+ * Tienda Page
+ * Online store / merch
+ */
+
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import GrainOverlay from '@/components/GrainOverlay.astro';
+import SectionTitle from '@/components/SectionTitle.astro';
+import ProductGrid from '@/components/ProductGrid.astro';
+
+import { getProducts } from '@/lib/api';
+
+// Fetch all products
+const products = await getProducts().catch(() => []);
+---
+
+<BaseLayout
+  title="Tienda"
+  description="Merch oficial de La Pambelé. Camisetas, vinilos, y más."
+>
+  <GrainOverlay />
+  <Header />
+
+  <main class="min-h-screen">
+    <!-- Hero Section -->
+    <section class="bg-pambele-black text-pambele-cream py-20">
+      <div class="container mx-auto px-4 text-center">
+        <h1 class="text-5xl md:text-6xl font-display tracking-wider mb-4">
+          LA TIENDA
+        </h1>
+        <p class="text-xl font-heading tracking-wide text-pambele-gold">
+          Apoya la banda con merch oficial
+        </p>
+      </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="py-20 bg-pambele-cream">
+      <div class="container mx-auto px-4">
+        <ProductGrid
+          products={products}
+          emptyMessage="Pronto tendremos merch disponible. Mientras tanto, apoya comprando nuestra música en Bandcamp."
+        />
+      </div>
+    </section>
+
+    <!-- Info Section -->
+    {
+      products.length > 0 && (
+        <section class="py-16 bg-white">
+          <div class="container mx-auto px-4 max-w-3xl">
+            <h2 class="text-2xl font-heading tracking-wide mb-6 text-center">
+              Información de Compra
+            </h2>
+            <div class="space-y-4 text-gray-700">
+              <p>
+                <strong>Pagos:</strong> Aceptamos pagos con tarjetas de
+                crédito/débito y PSE a través de Wompi.
+              </p>
+              <p>
+                <strong>Envíos:</strong> Hacemos envíos a toda Colombia.
+                Los tiempos de entrega varían según la ciudad.
+              </p>
+              <p>
+                <strong>¿Preguntas?</strong> Escríbenos a{' '}
+                <a
+                  href="mailto:info@lapambele.com"
+                  class="text-pambele-gold hover:underline"
+                >
+                  info@lapambele.com
+                </a>
+              </p>
+            </div>
+          </div>
+        </section>
+      )
+    }
+  </main>
+
+  <Footer />
+</BaseLayout>

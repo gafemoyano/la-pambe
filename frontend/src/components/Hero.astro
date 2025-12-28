@@ -1,0 +1,73 @@
+---
+/**
+ * Hero Component
+ * Homepage hero section
+ */
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+  ctaText?: string;
+  ctaLink?: string;
+  backgroundImage?: string;
+}
+
+const {
+  title = 'LA PAMBELÉ',
+  subtitle = 'Salsa brava desde Bogotá',
+  ctaText = 'Próximos Toques',
+  ctaLink = '/toques',
+  backgroundImage = '/hero-bg.jpg',
+} = Astro.props;
+---
+
+<section class="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
+  <!-- Background Image -->
+  <div class="absolute inset-0 z-0">
+    <div
+      class="absolute inset-0 bg-cover bg-center bg-no-repeat"
+      style={`background-image: url('${backgroundImage}')`}
+    >
+    </div>
+    <!-- Dark overlay -->
+    <div class="absolute inset-0 bg-black/60"></div>
+  </div>
+
+  <!-- Content -->
+  <div class="relative z-10 text-center text-white px-4">
+    <h1
+      class="font-display text-6xl md:text-8xl lg:text-9xl tracking-wider mb-4 text-pambele-cream"
+    >
+      {title}
+    </h1>
+    <p class="text-xl md:text-2xl lg:text-3xl font-heading tracking-wide mb-8 text-pambele-gold">
+      {subtitle}
+    </p>
+    {
+      ctaText && ctaLink && (
+        <a
+          href={ctaLink}
+          class="inline-block bg-pambele-red hover:bg-pambele-gold text-white font-heading text-lg tracking-wide px-8 py-4 transition-colors duration-300"
+        >
+          {ctaText}
+        </a>
+      )
+    }
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 animate-bounce">
+    <svg
+      class="w-6 h-6 text-pambele-cream/70"
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+    </svg>
+  </div>
+</section>

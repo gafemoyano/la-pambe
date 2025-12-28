@@ -1,0 +1,90 @@
+---
+/**
+ * Toques Page
+ * All concerts/shows
+ */
+
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import GrainOverlay from '@/components/GrainOverlay.astro';
+import SectionTitle from '@/components/SectionTitle.astro';
+import ToqueList from '@/components/ToqueList.astro';
+
+import { getProximosToques, getPasadosToques } from '@/lib/api';
+
+// Fetch data
+const proximosToques = await getProximosToques().catch(() => []);
+const pasadosToques = await getPasadosToques(12).catch(() => []); // Last 12 past shows
+---
+
+<BaseLayout
+  title="Toques"
+  description="Próximos conciertos y presentaciones de La Pambelé. Ven a gozar salsa brava en vivo."
+>
+  <GrainOverlay />
+  <Header />
+
+  <main class="min-h-screen">
+    <!-- Hero Section -->
+    <section class="bg-pambele-black text-pambele-cream py-20">
+      <div class="container mx-auto px-4 text-center">
+        <h1 class="text-5xl md:text-6xl font-display tracking-wider mb-4">
+          TOQUES
+        </h1>
+        <p class="text-xl font-heading tracking-wide text-pambele-gold">
+          Cada presentación es un round en el ring de la salsa brava
+        </p>
+      </div>
+    </section>
+
+    <!-- Próximos Toques -->
+    <section class="py-20 bg-pambele-cream">
+      <div class="container mx-auto px-4">
+        <SectionTitle
+          title="Próximos Toques"
+          subtitle="No te los pierdas"
+        />
+        <ToqueList
+          toques={proximosToques}
+          emptyMessage="No hay toques programados por el momento. Síguenos en Instagram para enterarte primero."
+        />
+      </div>
+    </section>
+
+    <!-- Toques Pasados -->
+    {
+      pasadosToques.length > 0 && (
+        <section class="py-20 bg-white">
+          <div class="container mx-auto px-4">
+            <SectionTitle
+              title="Toques Pasados"
+              subtitle="Por donde hemos peleado"
+            />
+            <ToqueList toques={pasadosToques} />
+          </div>
+        </section>
+      )
+    }
+
+    <!-- Call to Action -->
+    <section class="py-16 bg-pambele-black text-pambele-cream">
+      <div class="container mx-auto px-4 text-center">
+        <h2 class="text-3xl font-heading tracking-wide mb-4">
+          ¿Quieres llevarnos a tu ciudad?
+        </h2>
+        <p class="text-lg mb-8">
+          Para contrataciones y booking, escríbenos
+        </p>
+        <a
+          href="/contacto"
+          class="inline-block bg-pambele-red hover:bg-pambele-gold text-white font-heading tracking-wide px-8 py-4 transition-colors"
+        >
+          Contactar
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>

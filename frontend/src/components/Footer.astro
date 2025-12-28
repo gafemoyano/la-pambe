@@ -1,0 +1,128 @@
+---
+/**
+ * Footer Component
+ * Site footer with social links
+ */
+
+const currentYear = new Date().getFullYear();
+
+const socialLinks = [
+  {
+    name: 'Instagram',
+    url: 'https://www.instagram.com/lapambele',
+    icon: 'instagram',
+  },
+  {
+    name: 'Spotify',
+    url: 'https://open.spotify.com/artist/0CRVq33mNJl6sTcWvH6WzV',
+    icon: 'spotify',
+  },
+  {
+    name: 'Bandcamp',
+    url: 'https://nyctrust.bandcamp.com/album/la-pambel',
+    icon: 'bandcamp',
+  },
+  {
+    name: 'YouTube',
+    url: 'https://www.youtube.com/@lapambele',
+    icon: 'youtube',
+  },
+];
+---
+
+<footer class="bg-pambele-black text-pambele-cream">
+  <div class="container mx-auto px-4 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- Brand -->
+      <div>
+        <h3 class="text-3xl font-heading tracking-wider mb-4">LA PAMBELÉ</h3>
+        <p class="text-sm text-pambele-cream/70">
+          Salsa brava desde Bogotá<br />
+          Defendiendo lo propio
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h4 class="text-lg font-heading tracking-wide mb-4">Enlaces</h4>
+        <ul class="space-y-2 text-sm">
+          <li>
+            <a href="/toques" class="hover:text-pambele-gold transition-colors">
+              Próximos Toques
+            </a>
+          </li>
+          <li>
+            <a href="/tienda" class="hover:text-pambele-gold transition-colors">
+              Tienda
+            </a>
+          </li>
+          <li>
+            <a
+              href="/nosotros"
+              class="hover:text-pambele-gold transition-colors"
+            >
+              Nosotros
+            </a>
+          </li>
+          <li>
+            <a
+              href="/contacto"
+              class="hover:text-pambele-gold transition-colors"
+            >
+              Contacto
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Social & Contact -->
+      <div>
+        <h4 class="text-lg font-heading tracking-wide mb-4">Síguenos</h4>
+        <div class="flex space-x-4 mb-6">
+          {
+            socialLinks.map((social) => (
+              <a
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-pambele-gold transition-colors"
+                aria-label={social.name}
+              >
+                <span class="text-2xl">{getSocialIcon(social.icon)}</span>
+              </a>
+            ))
+          }
+        </div>
+        <div class="text-sm text-pambele-cream/70">
+          <p>Contrataciones:</p>
+          <a
+            href="mailto:info@lapambele.com"
+            class="hover:text-pambele-gold transition-colors"
+          >
+            info@lapambele.com
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Copyright -->
+    <div
+      class="mt-12 pt-8 border-t border-pambele-cream/20 text-center text-sm text-pambele-cream/70"
+    >
+      <p>© {currentYear} La Pambelé. Todos los derechos reservados.</p>
+    </div>
+  </div>
+</footer>
+
+<script is:inline>
+  // Helper function for social icons (using Unicode symbols)
+  function getSocialIcon(type) {
+    const icons = {
+      instagram: '📷',
+      spotify: '🎵',
+      bandcamp: '🎧',
+      youtube: '▶️',
+    };
+    return icons[type] || '🔗';
+  }
+</script>

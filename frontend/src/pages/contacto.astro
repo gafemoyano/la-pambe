@@ -1,0 +1,194 @@
+---
+/**
+ * Contacto Page
+ * Contact information and booking
+ */
+
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import GrainOverlay from '@/components/GrainOverlay.astro';
+import SectionTitle from '@/components/SectionTitle.astro';
+---
+
+<BaseLayout
+  title="Contacto"
+  description="Contáctanos para contrataciones, prensa, y consultas. La Pambelé - Salsa brava desde Bogotá."
+>
+  <GrainOverlay />
+  <Header />
+
+  <main class="min-h-screen">
+    <!-- Hero Section -->
+    <section class="bg-pambele-black text-pambele-cream py-20">
+      <div class="container mx-auto px-4 text-center">
+        <h1 class="text-5xl md:text-6xl font-display tracking-wider mb-4">
+          CONTACTO
+        </h1>
+        <p class="text-xl font-heading tracking-wide text-pambele-gold">
+          Hablemos de salsa
+        </p>
+      </div>
+    </section>
+
+    <!-- Contact Info Section -->
+    <section class="py-20 bg-pambele-cream">
+      <div class="container mx-auto px-4">
+        <div class="max-w-4xl mx-auto">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <!-- Contrataciones -->
+            <div class="bg-white border-2 border-pambele-black p-8">
+              <h2 class="text-3xl font-heading mb-4 text-pambele-black">
+                Contrataciones
+              </h2>
+              <p class="text-gray-700 mb-6">
+                Para llevar a La Pambelé a tu ciudad, festival, o evento.
+              </p>
+              <div class="space-y-3">
+                <p class="flex items-start">
+                  <span class="text-pambele-gold mr-3">📧</span>
+                  <a
+                    href="mailto:booking@lapambele.com"
+                    class="hover:text-pambele-gold transition-colors"
+                  >
+                    booking@lapambele.com
+                  </a>
+                </p>
+                <p class="flex items-start">
+                  <span class="text-pambele-gold mr-3">📱</span>
+                  <a
+                    href="tel:+573001234567"
+                    class="hover:text-pambele-gold transition-colors"
+                  >
+                    +57 300 123 4567
+                  </a>
+                </p>
+              </div>
+            </div>
+
+            <!-- Prensa -->
+            <div class="bg-white border-2 border-pambele-black p-8">
+              <h2 class="text-3xl font-heading mb-4 text-pambele-black">
+                Prensa
+              </h2>
+              <p class="text-gray-700 mb-6">
+                Para entrevistas, press kit, y consultas de medios.
+              </p>
+              <div class="space-y-3">
+                <p class="flex items-start">
+                  <span class="text-pambele-gold mr-3">📧</span>
+                  <a
+                    href="mailto:prensa@lapambele.com"
+                    class="hover:text-pambele-gold transition-colors"
+                  >
+                    prensa@lapambele.com
+                  </a>
+                </p>
+              </div>
+            </div>
+
+            <!-- General -->
+            <div class="bg-white border-2 border-pambele-black p-8">
+              <h2 class="text-3xl font-heading mb-4 text-pambele-black">
+                Información General
+              </h2>
+              <p class="text-gray-700 mb-6">
+                Consultas generales, tienda online, y otras preguntas.
+              </p>
+              <div class="space-y-3">
+                <p class="flex items-start">
+                  <span class="text-pambele-gold mr-3">📧</span>
+                  <a
+                    href="mailto:info@lapambele.com"
+                    class="hover:text-pambele-gold transition-colors"
+                  >
+                    info@lapambele.com
+                  </a>
+                </p>
+              </div>
+            </div>
+
+            <!-- Redes Sociales -->
+            <div class="bg-white border-2 border-pambele-black p-8">
+              <h2 class="text-3xl font-heading mb-4 text-pambele-black">
+                Síguenos
+              </h2>
+              <p class="text-gray-700 mb-6">
+                Mantente al día con nuestros toques y novedades.
+              </p>
+              <div class="space-y-3">
+                <p class="flex items-start">
+                  <span class="text-pambele-gold mr-3">📷</span>
+                  <a
+                    href="https://www.instagram.com/lapambele"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hover:text-pambele-gold transition-colors"
+                  >
+                    @lapambele
+                  </a>
+                </p>
+                <p class="flex items-start">
+                  <span class="text-pambele-gold mr-3">🎵</span>
+                  <a
+                    href="https://open.spotify.com/artist/0CRVq33mNJl6sTcWvH6WzV"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hover:text-pambele-gold transition-colors"
+                  >
+                    Spotify
+                  </a>
+                </p>
+                <p class="flex items-start">
+                  <span class="text-pambele-gold mr-3">▶️</span>
+                  <a
+                    href="https://www.youtube.com/@lapambele"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hover:text-pambele-gold transition-colors"
+                  >
+                    YouTube
+                  </a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="py-20 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="max-w-3xl mx-auto text-center">
+          <SectionTitle title="Ubicación" centered />
+          <p class="text-2xl font-heading tracking-wide text-pambele-gold mb-4">
+            Bogotá, Colombia
+          </p>
+          <p class="text-lg text-gray-700">
+            Desde los barrios de Chapinero y Palermo,<br />
+            defendiendo la salsa brava para el mundo.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-pambele-black text-pambele-cream">
+      <div class="container mx-auto px-4 text-center">
+        <h2 class="text-3xl font-heading tracking-wide mb-4">
+          ¿Listo para el próximo round?
+        </h2>
+        <p class="text-lg mb-8">Revisa nuestros próximos toques</p>
+        <a
+          href="/toques"
+          class="inline-block bg-pambele-red hover:bg-pambele-gold text-white font-heading tracking-wide px-8 py-4 transition-colors"
+        >
+          Ver Toques
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>

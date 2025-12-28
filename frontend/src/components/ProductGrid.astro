@@ -1,0 +1,45 @@
+---
+/**
+ * Product Grid Component
+ * Grid of product cards
+ */
+
+import ProductCard from './ProductCard.astro';
+import type { Product } from '@/types';
+
+interface Props {
+  products: Product[];
+  emptyMessage?: string;
+}
+
+const {
+  products,
+  emptyMessage = 'Pronto tendremos merch disponible.',
+} = Astro.props;
+---
+
+{
+  products.length === 0 ? (
+    <div class="text-center py-12">
+      <p class="text-lg text-gray-600 mb-4">{emptyMessage}</p>
+      <p class="text-sm text-gray-500">
+        Mientras tanto, apoya comprando nuestra música en{' '}
+        <a
+          href="https://nyctrust.bandcamp.com/album/la-pambel"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-pambele-gold hover:underline"
+        >
+          Bandcamp
+        </a>
+        .
+      </p>
+    </div>
+  ) : (
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      {products.map((product) => (
+        <ProductCard product={product} />
+      ))}
+    </div>
+  )
+}

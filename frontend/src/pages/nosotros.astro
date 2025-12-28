@@ -1,0 +1,209 @@
+---
+/**
+ * Nosotros Page
+ * About the band
+ */
+
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import GrainOverlay from '@/components/GrainOverlay.astro';
+import SectionTitle from '@/components/SectionTitle.astro';
+---
+
+<BaseLayout
+  title="Nosotros"
+  description="La historia de La Pambelé, orquesta de salsa brava desde Bogotá. Defendiendo lo propio desde 2021."
+>
+  <GrainOverlay />
+  <Header />
+
+  <main class="min-h-screen">
+    <!-- Hero Section -->
+    <section class="bg-pambele-black text-pambele-cream py-20">
+      <div class="container mx-auto px-4 text-center">
+        <h1 class="text-5xl md:text-6xl font-display tracking-wider mb-4">
+          LA PAMBELÉ
+        </h1>
+        <p class="text-xl font-heading tracking-wide text-pambele-gold">
+          Defendiendo lo propio
+        </p>
+      </div>
+    </section>
+
+    <!-- Historia Section -->
+    <section class="py-20 bg-pambele-cream">
+      <div class="container mx-auto px-4">
+        <div class="max-w-4xl mx-auto">
+          <SectionTitle title="Nuestra Historia" centered />
+
+          <div class="prose prose-lg mx-auto space-y-6">
+            <p class="text-xl leading-relaxed">
+              Fundada en 2021 en los barrios de Chapinero y Palermo en Bogotá,
+              <strong>La Pambelé</strong> es una orquesta de salsa dura que revive
+              el sonido callejero y combativo de los años 70.
+            </p>
+
+            <p class="text-lg leading-relaxed">
+              Nuestro nombre honra al legendario boxeador colombiano{' '}
+              <strong>Antonio "Kid Pambelé" Cervantes</strong>, oriundo de San
+              Basilio de Palenque. En lengua bantú, "pambelé" significa{' '}
+              <strong>"defensor de lo propio"</strong> — una filosofía que define
+              cada nota que tocamos y cada round que peleamos en el ring de la
+              salsa.
+            </p>
+
+            <p class="text-lg leading-relaxed">
+              Con nueve músicos en escenario, defendemos la tradición de la
+              salsa brava: piano tumbador, metales potentes (trompeta, trombón,
+              flauta), y una base rítmica implacable (congas, timbal, bongó,
+              campana, baby bass). Todo esto complementado por las voces de
+              Miguel Rodríguez y Lorena Contento, que cuentan historias del
+              barrio, la lucha y el sabor.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Discografía Section -->
+    <section class="py-20 bg-white">
+      <div class="container mx-auto px-4">
+        <SectionTitle title="Discografía" centered />
+
+        <div class="max-w-4xl mx-auto space-y-12">
+          <!-- Album 1 -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+            <div class="border-2 border-pambele-black">
+              <div class="aspect-square bg-gray-200 flex items-center justify-center">
+                <span class="text-4xl font-heading text-gray-400">1er Round</span>
+              </div>
+            </div>
+            <div class="md:col-span-2">
+              <h3 class="text-3xl font-heading mb-2">La Pambelé (2022)</h3>
+              <p class="text-sm text-gray-600 mb-4">
+                Debut · Names You Can Trust (NYC)
+              </p>
+              <p class="text-lg leading-relaxed mb-4">
+                Nuestro primer álbum, grabado con producción analógica de Mario
+                Galeano (Frente Cumbiero) y Daniel Michel. Artwork de Mateo Rivano.
+                Edición limitada de 333 vinilos numerados.
+              </p>
+              <p class="text-sm text-gray-700">
+                <strong>Tracks destacados:</strong> Elegua, El Avispao, Traigo El Bongo
+              </p>
+            </div>
+          </div>
+
+          <!-- Album 2 -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+            <div class="border-2 border-pambele-black">
+              <div class="aspect-square bg-gray-200 flex items-center justify-center">
+                <span class="text-4xl font-heading text-gray-400">2do Round</span>
+              </div>
+            </div>
+            <div class="md:col-span-2">
+              <h3 class="text-3xl font-heading mb-2">Nací Mestizo (2024)</h3>
+              <p class="text-sm text-gray-600 mb-4">
+                Segundo álbum · Lanzamiento: 6 de diciembre 2024
+              </p>
+              <p class="text-lg leading-relaxed mb-4">
+                Nuestro segundo álbum presenta colaboraciones con Tony Succar,
+                Jimmy Bosch, y Nicoyembe. Un homenaje al mestizaje cultural y a
+                las raíces afrocolombianas.
+              </p>
+              <p class="text-sm text-gray-700">
+                <strong>Presentación:</strong> Teatro Colsubsidio (Bogotá) con cuerpo
+                de baile "Quilombo"
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Integrantes Section -->
+    <section class="py-20 bg-pambele-black text-pambele-cream">
+      <div class="container mx-auto px-4">
+        <SectionTitle title="La Orquesta" centered />
+
+        <div class="max-w-3xl mx-auto">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-center">
+            <div>
+              <h3 class="text-xl font-heading mb-2 text-pambele-gold">
+                Miguel Ángel Rodríguez Rebolledo
+              </h3>
+              <p class="text-sm">Voz, compositor, director</p>
+            </div>
+            <div>
+              <h3 class="text-xl font-heading mb-2 text-pambele-gold">
+                Lorena Contento
+              </h3>
+              <p class="text-sm">Voz principal</p>
+            </div>
+            <div>
+              <h3 class="text-xl font-heading mb-2 text-pambele-gold">
+                Camilo Toro Morato
+              </h3>
+              <p class="text-sm">Piano, director musical, compositor</p>
+            </div>
+          </div>
+
+          <p class="mt-12 text-center text-lg">
+            + 6 músicos de metales y percusión<br />
+            <span class="text-sm text-pambele-cream/70">
+              (Trompeta, trombón, flauta, congas, timbal, bongó, campana, baby bass)
+            </span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Logros Section -->
+    <section class="py-20 bg-pambele-cream">
+      <div class="container mx-auto px-4">
+        <SectionTitle title="Logros" centered />
+
+        <div class="max-w-3xl mx-auto">
+          <ul class="space-y-4 text-lg">
+            <li class="flex items-start">
+              <span class="text-pambele-gold mr-3">•</span>
+              <span>
+                Teloneros de <strong>Marc Anthony</strong> en MedPlus Coliseum
+                (22,000 asistentes)
+              </span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-pambele-gold mr-3">•</span>
+              <span>
+                Festivales: <strong>Salsa al Parque, BOmm, Vassar</strong>
+              </span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-pambele-gold mr-3">•</span>
+              <span>
+                Featured en <strong>Radio Nacional de Colombia</strong>
+              </span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-pambele-gold mr-3">•</span>
+              <span>
+                Lanzamientos en vinilo vía{' '}
+                <strong>Names You Can Trust (NYC)</strong>
+              </span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-pambele-gold mr-3">•</span>
+              <span>
+                Producción de <strong>Mario Galeano</strong> (Frente Cumbiero) y
+                Daniel Michel
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>

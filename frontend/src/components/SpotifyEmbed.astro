@@ -1,0 +1,44 @@
+---
+/**
+ * Spotify Embed Component
+ * Embedded Spotify player
+ */
+
+interface Props {
+  albumId?: string;
+  artistId?: string;
+  height?: string;
+}
+
+const {
+  albumId,
+  artistId = '0CRVq33mNJl6sTcWvH6WzV', // La Pambelé artist ID
+  height = '380',
+} = Astro.props;
+
+// Determine embed URL
+const embedUrl = albumId
+  ? `https://open.spotify.com/embed/album/${albumId}`
+  : `https://open.spotify.com/embed/artist/${artistId}`;
+---
+
+<div class="spotify-embed-container">
+  <iframe
+    style={`border-radius:12px`}
+    src={embedUrl}
+    width="100%"
+    height={height}
+    frameborder="0"
+    allowfullscreen
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+    loading="lazy"
+    title="Reproductor de Spotify - La Pambelé"
+  ></iframe>
+</div>
+
+<style>
+  .spotify-embed-container {
+    max-width: 660px;
+    margin: 0 auto;
+  }
+</style>
